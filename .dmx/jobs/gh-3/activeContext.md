@@ -9,3 +9,4 @@
 - PR opened for: Add a command-line interface.
 - dev loop completed (outcome: success) — chained to validate (job `gh-3`).
 - validate loop completed (outcome: success) — chained to release (job `gh-3`).
+- release loop completed (outcome: success) (job `gh-3`).

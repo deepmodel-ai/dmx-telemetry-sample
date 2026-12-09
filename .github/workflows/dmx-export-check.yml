@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DMX: ${{ inputs.dmx || 'deepmodel-dmx[otel] @ git+https://github.com/deepmodel-ai/dmx@feature-gh-178-otlp-export' }}
+      DMX: ${{ inputs.dmx || 'deepmodel-dmx[otel] @ git+https://github.com/deepmodel-ai/dmx@main' }}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://localhost:4318
       GH_TOKEN: ${{ github.token }}
     steps:

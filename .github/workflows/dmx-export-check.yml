@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       dmx:
-        description: "pip requirement for dmx, such as deepmodel-dmx[otel]==0.9.1"
+        description: "pip requirement for dmx, such as deepmodel-dmx[otel]==0.10.0"
         required: false
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DMX: ${{ inputs.dmx || 'deepmodel-dmx[otel]==0.9.1' }}
+      DMX: ${{ inputs.dmx || 'deepmodel-dmx[otel]==0.10.0' }}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://localhost:4318
       GH_TOKEN: ${{ github.token }}
     steps:

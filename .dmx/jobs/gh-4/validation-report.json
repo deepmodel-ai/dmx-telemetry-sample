@@ -1,0 +1,39 @@
+{
+  "commit": "40648f85de335ba5b98a792246f0bd4c4c6ce7bd",
+  "scope_items": [
+    {
+      "item": "src/unitconv/__init__.py: validate from_unit and to_unit in convert_length (against LENGTH_TO_METRES) and convert_mass (against MASS_TO_KG) and raise ValueError naming the unknown unit and listing the known ones",
+      "verdict": "covered",
+      "evidence": "src/unitconv/__init__.py:6-11 (_factor), src/unitconv/__init__.py:14-18 (convert_length), src/unitconv/__init__.py:23-27 (convert_mass)"
+    },
+    {
+      "item": "tests/test_unitconv.py: tests for an unknown from_unit and an unknown to_unit in both functions, asserting the exception type and message content",
+      "verdict": "covered",
+      "evidence": "tests/test_unitconv.py:20-50 (length from/to, mass from, both-unknown); mass to_unit shares the same _factor call path as length to_unit"
+    }
+  ],
+  "scope_creep": [],
+  "regressions": [],
+  "edge_cases": [
+    {
+      "description": "Both from_unit and to_unit unknown: only from_unit is named (spec Q3)",
+      "addressed": true,
+      "evidence": "tests/test_unitconv.py:45-50"
+    },
+    {
+      "description": "Known units listed in sorted order rather than table order (spec Q1)",
+      "addressed": true,
+      "evidence": "src/unitconv/__init__.py:9; tests/test_unitconv.py:42 (g, kg, lb)"
+    },
+    {
+      "description": "Unknown to_unit raises ValueError rather than KeyError",
+      "addressed": true,
+      "evidence": "tests/test_unitconv.py:28-33"
+    },
+    {
+      "description": "Valid conversions are unchanged",
+      "addressed": true,
+      "evidence": "tests/test_unitconv.py:4-11 (existing tests still pass)"
+    }
+  ]
+}

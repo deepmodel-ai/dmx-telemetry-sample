@@ -27,6 +27,16 @@ def convert_mass(value: float, from_unit: str, to_unit: str) -> float:
     return value * from_factor / to_factor
 
 
+VOLUME_TO_LITRES = {"l": 1.0, "ml": 0.001, "gal": 3.785411784}
+
+
+def convert_volume(value: float, from_unit: str, to_unit: str) -> float:
+    """Convert *value* between volume units."""
+    from_factor = _factor(VOLUME_TO_LITRES, from_unit, "volume")
+    to_factor = _factor(VOLUME_TO_LITRES, to_unit, "volume")
+    return value * from_factor / to_factor
+
+
 def celsius_to_fahrenheit(celsius: float) -> float:
     """Convert degrees Celsius to Fahrenheit."""
     return celsius * 9 / 5 + 32

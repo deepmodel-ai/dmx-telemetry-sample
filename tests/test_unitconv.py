@@ -48,3 +48,32 @@ def test_both_units_unknown_names_from_unit() -> None:
     with pytest.raises(ValueError) as excinfo:
         convert_length(1, "mi", "ft")
     assert str(excinfo.value) == "unknown length unit 'mi'; known units: cm, km, m"
+
+
+def test_ml_to_l() -> None:
+    from unitconv import convert_volume
+
+    assert convert_volume(1500, "ml", "l") == 1.5
+
+
+def test_gal_to_l() -> None:
+    import pytest
+    from unitconv import convert_volume
+
+    assert convert_volume(2, "gal", "l") == pytest.approx(7.570823568)
+
+
+def test_l_to_gal() -> None:
+    import pytest
+    from unitconv import convert_volume
+
+    assert convert_volume(1, "l", "gal") == pytest.approx(0.264172052)
+
+
+def test_unknown_volume_unit() -> None:
+    import pytest
+    from unitconv import convert_volume
+
+    with pytest.raises(ValueError) as excinfo:
+        convert_volume(1, "pt", "l")
+    assert str(excinfo.value) == "unknown volume unit 'pt'; known units: gal, l, ml"

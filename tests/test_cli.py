@@ -25,3 +25,8 @@ def test_different_dimensions(capsys: pytest.CaptureFixture[str]) -> None:
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == "cannot convert km to kg\n"
+
+
+def test_ml_to_l(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["1500", "ml", "l"]) == 0
+    assert capsys.readouterr().out == "1.5\n"

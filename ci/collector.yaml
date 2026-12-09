@@ -1,0 +1,14 @@
+# Receives OTLP over HTTP and writes every record to a file, for the check.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+exporters:
+  file:
+    path: /out/records.jsonl
+service:
+  pipelines:
+    logs:
+      receivers: [otlp]
+      exporters: [file]

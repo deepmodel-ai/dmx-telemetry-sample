@@ -1,0 +1,53 @@
+# Runs `dmx report --export otlp` twice against a collector inside the job,
+# and checks what arrived. See ci/check_export.py.
+name: dmx export check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dmx:
+        description: "pip requirement for dmx, such as deepmodel-dmx[otel]==0.9.0"
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DMX: ${{ inputs.dmx || 'deepmodel-dmx[otel] @ git+https://github.com/deepmodel-ai/dmx@feature-gh-178-otlp-export' }}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://localhost:4318
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Start a collector that writes to a file
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run -d --name collector -p 4318:4318 \
+            -v "$PWD/ci/collector.yaml:/etc/otelcol/config.yaml:ro" -v "$PWD/out:/out" \
+            otel/opentelemetry-collector-contrib:0.165.0 --config=/etc/otelcol/config.yaml
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:4318/ && break
+            sleep 1
+          done
+
+      - name: Export twice
+        run: |
+          for run in 1 2; do
+            OTEL_RESOURCE_ATTRIBUTES="dmx.export_run=$run" uvx --from "$DMX" dmx report --export otlp
+          done
+
+      - name: Check what arrived
+        run: |
+          docker stop collector
+          python3 ci/check_export.py out/records.jsonl

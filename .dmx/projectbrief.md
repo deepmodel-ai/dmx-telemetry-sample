@@ -15,7 +15,7 @@ The code is a tiny Python unit-conversion library, `unitconv`. It exists only to
 ## Scope
 
 In scope:
-- `src/unitconv/` — the unit-conversion library (length, mass, temperature).
+- `src/unitconv/` — the unit-conversion library (length, mass, volume, temperature).
 - `tests/` — pytest tests for the library.
 - `ci/` — the export check script and OpenTelemetry Collector config.
 - `.github/workflows/dmx-export-check.yml` — the CI job that runs the export check.

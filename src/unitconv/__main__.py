@@ -6,13 +6,21 @@ import argparse
 import sys
 from collections.abc import Callable
 
-from unitconv import LENGTH_TO_METRES, MASS_TO_KG, convert_length, convert_mass
+from unitconv import (
+    LENGTH_TO_METRES,
+    MASS_TO_KG,
+    VOLUME_TO_LITRES,
+    convert_length,
+    convert_mass,
+    convert_volume,
+)
 
 Converter = Callable[[float, str, str], float]
 
 CONVERTERS: tuple[tuple[dict[str, float], Converter], ...] = (
     (LENGTH_TO_METRES, convert_length),
     (MASS_TO_KG, convert_mass),
+    (VOLUME_TO_LITRES, convert_volume),
 )
 
 

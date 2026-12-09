@@ -9,3 +9,4 @@
 - dev loop completed (outcome: success) — chained to validate (job `gh-4`).
 - validate loop completed (outcome: success) — chained to release (job `gh-4`).
 - PR opened for: Raise a clear error for unknown units.
+- release loop completed (outcome: success) (job `gh-4`).

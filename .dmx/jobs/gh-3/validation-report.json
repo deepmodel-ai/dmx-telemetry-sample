@@ -1,0 +1,18 @@
+{
+  "commit": "2ab35c4ccde18562d0ae80f87f911e7c90c6b03c",
+  "scope_items": [
+    {"item": "New `src/unitconv/__main__.py` so `python -m unitconv VALUE FROM_UNIT TO_UNIT` runs a conversion and prints the result", "verdict": "covered", "evidence": "src/unitconv/__main__.py:37-53"},
+    {"item": "Covers the existing length and mass units; the dimension is chosen from the units given", "verdict": "covered", "evidence": "src/unitconv/__main__.py:13-16, src/unitconv/__main__.py:23-34"},
+    {"item": "An unknown unit exits with a non-zero status and a short message on stderr", "verdict": "covered", "evidence": "src/unitconv/__main__.py:25-27, src/unitconv/__main__.py:43-46"},
+    {"item": "Units from different dimensions (e.g. `2 km kg`) exit 1 with `cannot convert km to kg`", "verdict": "covered", "evidence": "src/unitconv/__main__.py:31-33"},
+    {"item": "Tests in a new `tests/test_cli.py` for a length conversion, a mass conversion, an unknown unit and a cross-dimension pair", "verdict": "covered", "evidence": "tests/test_cli.py:6-27"}
+  ],
+  "scope_creep": [],
+  "regressions": [],
+  "edge_cases": [
+    {"description": "Non-numeric value uses argparse's default usage error (exit 2), per spec answer 2", "addressed": true, "evidence": "src/unitconv/__main__.py:39"},
+    {"description": "Negative value (`-2 km m`) parses as a positional and prints -2000.0", "addressed": true, "evidence": "src/unitconv/__main__.py:39"},
+    {"description": "Same unit on both sides (`1 lb lb`) prints 1.0", "addressed": true, "evidence": "src/unitconv/__main__.py:28-30"},
+    {"description": "Unknown from-unit and unknown to-unit both report the first unknown unit", "addressed": true, "evidence": "src/unitconv/__main__.py:25-27"}
+  ]
+}

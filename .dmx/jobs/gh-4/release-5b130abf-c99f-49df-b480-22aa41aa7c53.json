@@ -1,0 +1,67 @@
+{
+  "loop_name": "release",
+  "job_id": "gh-4",
+  "task_id": "5b130abf-c99f-49df-b480-22aa41aa7c53",
+  "status": "complete",
+  "current_skill_index": 1,
+  "skills": [
+    "prune-jobs",
+    "create-pr"
+  ],
+  "skills_completed": [
+    "prune-jobs"
+  ],
+  "skill_outputs": {
+    "prune-jobs": "No finished jobs to remove. Only job is gh-4 (the current ticket), kept."
+  },
+  "validator_results": [],
+  "outcome": null,
+  "iteration_count": 0,
+  "timestamp": "2026-12-09T01:14:16.050416+00:00",
+  "updated_at": "2026-12-09T01:14:30.034054+00:00",
+  "validation_started_at": null,
+  "finish_message": null,
+  "segment": "ready",
+  "ready_after": "create-pr",
+  "client": "claude-code",
+  "timeline": [
+    {
+      "id": "00a670f8-7441-487c-b6c8-0b7bb97968e8",
+      "at": "2026-12-09T01:14:16.050497+00:00",
+      "event": "run.started",
+      "status": "running",
+      "dmx_version": "0.8.6",
+      "client": "claude-code"
+    },
+    {
+      "id": "64c8cf83-c7ae-4e59-9a28-5b9d76038e93",
+      "at": "2026-12-09T01:14:21.627963+00:00",
+      "event": "run.status",
+      "status": "paused",
+      "reason": "approval",
+      "dmx_version": "0.8.6",
+      "client": "claude-code"
+    },
+    {
+      "id": "1dec767a-d943-4e7d-bf4b-82202117852c",
+      "at": "2026-12-09T01:14:23.006057+00:00",
+      "event": "run.status",
+      "status": "running",
+      "dmx_version": "0.8.6",
+      "client": "claude-code"
+    },
+    {
+      "id": "46b4930f-e149-45a4-a4d3-c6267755c143",
+      "at": "2026-12-09T01:14:30.033913+00:00",
+      "event": "ready",
+      "status": "complete",
+      "dmx_version": "0.8.6",
+      "client": "claude-code",
+      "sha": "40648f85de335ba5b98a792246f0bd4c4c6ce7bd"
+    }
+  ],
+  "derived": {
+    "agent_working_s": 11,
+    "gaps_min": []
+  }
+}

@@ -1,0 +1,24 @@
+# System Patterns
+
+## Architecture
+
+A single-package Python repo with a `src/` layout, plus a separate CI tool:
+
+- `src/unitconv/__init__.py` — the whole library in one module.
+- `tests/test_unitconv.py` — pytest tests; `pyproject.toml` sets `pythonpath = ["src"]` so tests import `unitconv` without installing it.
+- `ci/check_export.py` — standalone stdlib-only script that reads the collector's OTLP JSON file output.
+- `ci/collector.yaml` — OpenTelemetry Collector config: OTLP/HTTP receiver on 4318 → file exporter at `/out/records.jsonl`, logs pipeline only.
+
+The library and the CI check are independent; the check reads `.dmx/jobs/*/*.json` and the export, never the library.
+
+## Key patterns
+
+- **Unit tables + one formula.** Each dimension is a dict mapping unit → factor to a base unit (`LENGTH_TO_METRES`, `MASS_TO_KG`), and a `convert_<dimension>(value, from_unit, to_unit)` function computes `value * table[from] / table[to]`. Non-linear conversions (temperature) are plain named functions such as `celsius_to_fahrenheit`.
+- Unknown units raise `KeyError` from the table lookup; there is no custom validation.
+- Full type annotations and one-line docstrings on public functions.
+- Tests are small `test_*` functions with `-> None` annotations and exact-equality asserts.
+- `check_export.py` uses small pure helpers (`_value`, `_attributes`, `_key`) and isolates IO in `read`, `committed_entry_ids` and `main`; it returns exit code 1 on any problem.
+
+## Component relationships
+
+`tests/` depends on `src/unitconv`. `ci/check_export.py` depends on the collector output format and on the dmx job JSON layout (`timeline` entries with `id`). The workflow ties the collector, `dmx report`, and the check together.

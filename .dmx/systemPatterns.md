@@ -5,6 +5,7 @@
 A single-package Python repo with a `src/` layout, plus a separate CI tool:
 
 - `src/unitconv/__init__.py` — the whole library in one module.
+- `src/unitconv/__main__.py` — the command line (`python -m unitconv VALUE FROM TO`). `CONVERTERS` pairs each unit table with its `convert_*` function, so a new table-based dimension needs one entry there to reach the CLI. Unknown units and cross-dimension pairs exit 1 with a one-line stderr message; a bad number is argparse's usage error (exit 2).
 - `tests/test_unitconv.py` — pytest tests; `pyproject.toml` sets `pythonpath = ["src"]` so tests import `unitconv` without installing it.
 - `ci/check_export.py` — standalone stdlib-only script that reads the collector's OTLP JSON file output.
 - `ci/collector.yaml` — OpenTelemetry Collector config: OTLP/HTTP receiver on 4318 → file exporter at `/out/records.jsonl`, logs pipeline only.

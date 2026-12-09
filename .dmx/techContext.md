@@ -16,7 +16,8 @@
 
 ## Dev setup
 
-- Run tests: `uv run --with pytest pytest -q` (the configured `test_command`).
+- Run tests: `uv run --with pytest pytest -q` (the configured `test_command`). It creates an untracked `uv.lock` that isn't git-ignored; don't commit it.
+- Try the CLI without installing: `PYTHONPATH=src python3 -m unitconv 2 km m`.
 - Run the export check locally: start the collector with `ci/collector.yaml` on port 4318, run `dmx report --export otlp` twice with `OTEL_RESOURCE_ATTRIBUTES=dmx.export_run=1|2` and `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318`, then `python3 ci/check_export.py out/records.jsonl`. `dmx report` needs `GH_TOKEN` to read PRs.
 
 ## Constraints
